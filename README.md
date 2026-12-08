@@ -1,20 +1,43 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# ai-react-email
 
-# Run and deploy your AI Studio app
+A soft, pastel newsletter template built with [React Email](https://react.email) and Tailwind CSS, with a live preview that switches between desktop and mobile.
 
-This contains everything you need to run your app locally.
+![Preview of the Soft Note newsletter](docs/preview.jpg)
 
-View your app in AI Studio: https://ai.studio/apps/drive/1R51LUnO-EZ7TPLMlEDHcI9UyZv37faNs
+I prototyped it with Gemini in Google AI Studio, then kept it as a starting point for calm, "soft productivity" emails: a hero block, three feature columns, a quote and a footer.
 
-## Run Locally
+## What's inside
 
-**Prerequisites:**  Node.js
+- `components/EmailTemplate.tsx`: the email itself, made only of `@react-email/components` (`Html`, `Section`, `Row`, `Column`, `Button`…) and a Tailwind theme with pastel colors.
+- `App.tsx`: the preview shell, with a desktop/mobile toggle and an error boundary that shows rendering errors instead of a blank page.
+- `types.ts`: props for the template (`previewText`, `features`), so the content can be swapped without touching the layout.
 
+## Run it
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+```bash
+npm install
+npm run dev
+```
+
+Then open <http://localhost:3000>. No API key is needed.
+
+## Use the template in your own emails
+
+Copy `components/EmailTemplate.tsx` into a React Email project and pass your own content:
+
+```tsx
+<SoftNewsletter
+  previewText="A gentle note to start the week"
+  features={[{ icon: "✨", title: "Ideas", description: "…", linkText: "Read", linkUrl: "https://…" }]}
+/>
+```
+
+Render it to HTML with `render()` from `@react-email/render`. The default copy is in French; change it in the component.
+
+## Status
+
+A prototype. The "Export HTML" button in the preview is not wired yet.
+
+## License
+
+[MIT](LICENSE)
